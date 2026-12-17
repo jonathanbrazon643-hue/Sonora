@@ -556,6 +556,73 @@
       color: var(--text-secondary);
     }
 
+    /* Open Source & Trust Panel */
+    .trust-panel {
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 36px 38px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .trust-head h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.024em;
+    }
+
+    .trust-head p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.52;
+      color: var(--text-secondary);
+      max-width: 68ch;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .trust-box h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .trust-box p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.52;
+      color: var(--text-secondary);
+    }
+
+    .trust-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .trust-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .trust-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     /* Minimal Footer */
     footer {
       border-top: 1px solid var(--hairline);
@@ -603,6 +670,12 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px;
       }
+      .trust-panel {
+        padding: 28px 22px 24px;
+      }
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
       .nav-links .hide-sm {
         display: none;
       }
@@ -631,7 +704,7 @@
         <a class="hide-sm" href="#setup">Setup</a>
         <a class="hide-sm" href="#platforms">Platforms</a>
         <a class="hide-sm" href="#features">Features</a>
-        <span class="nav-ver" id="ver-label">v1.3.0</span>
+        <span class="nav-ver" id="ver-label">v1.4.1</span>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
       </nav>
     </div>
@@ -672,6 +745,31 @@
     <section class="section reveal" id="platforms">
       <h2 class="section-heading">Built for every device you listen on.</h2>
       <div class="platforms-grid" id="platform-grid"></div>
+    </section>
+
+    <section class="section reveal" id="trust">
+      <div class="trust-panel">
+        <div class="trust-head">
+          <h3>Transparent &amp; safe to install.</h3>
+          <p>
+            Sonora is a free, independent open-source app distributed directly outside commercial app stores. Because it isn't sold through the Microsoft Store or Google Play, your device may show a standard one-time prompt the first time you open it.
+          </p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-box">
+            <h4>Windows one-time notice</h4>
+            <p>If SmartScreen says "Windows protected your PC", click <strong>More info</strong> and then <strong>Run anyway</strong>. Sonora runs 100% locally with zero ads or tracking.</p>
+          </div>
+          <div class="trust-box">
+            <h4>Android one-time prompt</h4>
+            <p>Allow installing from your browser once when prompted. If you previously installed an early beta build, uninstall the old app once before installing the signed Release APK.</p>
+          </div>
+        </div>
+        <div class="trust-links">
+          <a href="https://github.com/jonathanbrazon643-hue/Sonora" target="_blank" rel="noopener">Inspect source on GitHub &rsaquo;</a>
+          <a href="https://github.com/jonathanbrazon643-hue/Sonora/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">Verify SHA-256 checksums &rsaquo;</a>
+        </div>
+      </div>
     </section>
 
     <section class="features-wrap reveal" id="features">
