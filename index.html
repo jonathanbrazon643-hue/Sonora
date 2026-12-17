@@ -3,479 +3,644 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#060609" />
-  <title>Sonora — Free Offline Music App</title>
+  <meta name="color-scheme" content="light dark" />
+  <title>Sonora</title>
   <style>
     :root {
-      --bg: #060609;
-      --bg-card: rgba(20, 22, 30, 0.78);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f5f7fa;
-      --text-muted: #a1a8b8;
-      --accent: #1db954;
-      --accent-bright: #34e57c;
-      --accent-glow: rgba(29, 185, 84, 0.32);
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-alt: #fbfbfd;
+      --nav-bg: rgba(255, 255, 255, 0.78);
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --link: #0066cc;
+      --code-bg: rgba(0, 0, 0, 0.055);
     }
 
-    * { box-sizing: border-box; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #161617;
+        --surface-alt: #111112;
+        --nav-bg: rgba(0, 0, 0, 0.78);
+        --text: #f5f5f7;
+        --text-secondary: #86868b;
+        --hairline: rgba(255, 255, 255, 0.11);
+        --blue: #0071e3;
+        --blue-hover: #0a84ff;
+        --link: #2997ff;
+        --code-bg: rgba(255, 255, 255, 0.09);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    body {
-      position: relative;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(29, 185, 84, 0.20), transparent 65%),
-        radial-gradient(ellipse 70% 55% at 90% 10%, rgba(59, 130, 246, 0.14), transparent 65%),
-        radial-gradient(ellipse 70% 45% at 50% 110%, rgba(168, 85, 247, 0.12), transparent 60%);
-    }
-
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 36px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      text-decoration: none;
+    a {
       color: inherit;
     }
 
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #1db954, #0ea5e9);
-      box-shadow: 0 10px 30px rgba(29, 185, 84, 0.35);
-      flex-shrink: 0;
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 1px 6px;
+      border-radius: 5px;
     }
 
-    .brand-name {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    /* Sticky frosted navigation */
+    .global-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 48px;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .ver-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent-bright);
-    }
-
-    .ver-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-bright);
-      box-shadow: 0 0 10px var(--accent-bright);
-    }
-
-    .hero {
-      background: linear-gradient(145deg, rgba(29, 185, 84, 0.14), rgba(18, 20, 28, 0.88) 52%, rgba(16, 18, 26, 0.92));
-      border: 1px solid rgba(52, 229, 124, 0.28);
-      border-radius: 24px;
-      padding: 34px 30px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(18px);
-      margin-bottom: 28px;
-    }
-
-    .detected-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-bright);
-      background: rgba(29, 185, 84, 0.16);
-      border: 1px solid rgba(52, 229, 124, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 5vw, 42px);
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-    }
-
-    .hero-desc {
-      margin: 0 0 24px;
-      font-size: 16px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      max-width: 660px;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 28px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
-      color: #041208;
-      font-weight: 800;
-      font-size: 16px;
-      text-decoration: none;
-      box-shadow: 0 12px 32px var(--accent-glow);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 16px 40px rgba(52, 229, 124, 0.45);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 20px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-      transition: background 0.16s;
-    }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.13); }
-
-    .steps-box {
-      background: rgba(6, 7, 11, 0.62);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-    }
-
-    .steps-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .steps-list {
-      margin: 0;
-      padding-left: 20px;
-      display: grid;
-      gap: 8px;
-      font-size: 14.5px;
-      line-height: 1.45;
-      color: #e6ebf4;
-    }
-    .steps-note {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .section-title {
-      margin: 32px 0 14px;
-      font-size: 19px;
-      font-weight: 750;
-      letter-spacing: -0.015em;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      backdrop-filter: blur(12px);
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-    .card.is-current {
-      border-color: rgba(52, 229, 124, 0.48);
-      box-shadow: 0 0 0 1px rgba(52, 229, 124, 0.22);
-    }
-
-    .card-head {
+    .nav-inner {
+      max-width: 980px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-    .card h3 {
-      margin: 0;
-      font-size: 17px;
-    }
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
-    }
-    .card.is-current .pill {
-      background: rgba(29, 185, 84, 0.18);
-      color: var(--accent-bright);
+      gap: 16px;
     }
 
-    .card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-direction: column;
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      margin-top: auto;
-      padding-top: 4px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
-    .btn-card {
+    .wordmark svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-ver {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+
+    /* Centered Editorial Hero */
+    .hero {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 96px 22px 72px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-secondary);
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(40px, 6.5vw, 68px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-sub {
+      margin: 0 auto 34px;
+      max-width: 560px;
+      font-size: clamp(18px, 2.3vw, 21px);
+      line-height: 1.42;
+      font-weight: 400;
+      letter-spacing: -0.012em;
+      color: var(--text-secondary);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
+      min-height: 44px;
+      padding: 11px 24px;
+      border-radius: 980px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--blue-hover);
+      transform: scale(1.01);
+    }
+
+    .link-chevron {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--link);
+      text-decoration: none;
+      letter-spacing: -0.012em;
+    }
+
+    .link-chevron:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-meta {
+      margin: 18px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      letter-spacing: -0.006em;
+    }
+
+    /* Setup Section */
+    .section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 22px 84px;
+    }
+
+    .setup-panel {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 40px 38px 34px;
+    }
+
+    .setup-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .setup-head h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .setup-head span {
       font-size: 14px;
-      text-decoration: none;
-      transition: background 0.15s;
-    }
-    .btn-card:hover { background: rgba(255, 255, 255, 0.17); }
-    .card.is-current .btn-card {
-      background: var(--accent);
-      border-color: transparent;
-      color: #041208;
+      color: var(--text-secondary);
     }
 
-    .alt-link {
-      font-size: 12px;
-      color: var(--text-muted);
-      text-align: center;
-      text-decoration: none;
-    }
-    .alt-link:hover { color: var(--text); text-decoration: underline; }
-
-    .features {
-      margin-top: 28px;
+    .setup-steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
     }
 
-    .feat {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .feat strong {
-      display: block;
-      font-size: 13.5px;
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .setup-note {
+      margin: 26px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    /* Platforms Grid */
+    .section-heading {
+      margin: 0 0 36px;
+      text-align: center;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .platform-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 32px 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .platform-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 4px;
     }
-    .feat span {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.4;
+
+    .platform-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--text);
     }
 
+    .current-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .platform-card h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+    }
+
+    .platform-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    .platform-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-link-primary {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .card-link-primary:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .card-link-alt {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .card-link-alt:hover {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Minimal Feature Strip */
+    .features-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 22px 92px;
+    }
+
+    .features-divider {
+      border: 0;
+      border-top: 1px solid var(--hairline);
+      margin: 0 0 44px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .feature-item h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .feature-item p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* Minimal Footer */
     footer {
-      margin-top: 36px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-muted);
+      border-top: 1px solid var(--hairline);
+      background: var(--surface-alt);
     }
-    footer a { color: var(--accent-bright); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
 
-    @media (max-width: 600px) {
-      .hero { padding: 24px 18px; border-radius: 20px; }
-      .btn-primary { width: 100%; }
-      .btn-secondary { width: 100%; justify-content: center; }
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        padding: 68px 20px 52px;
+      }
+      .setup-panel {
+        padding: 28px 22px 24px;
+      }
+      .setup-steps {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .platforms-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .nav-links .hide-sm {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-pill {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <nav class="nav">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M9 17.5V6.8l10-2.1v10.7" stroke="#041208" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="6.5" cy="17.5" r="2.7" fill="#041208"/>
-            <circle cx="16.5" cy="15.4" r="2.7" fill="#041208"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-name">Sonora</div>
-          <div class="brand-sub">Offline Music Player &bull; Zero Subscriptions</div>
-        </div>
-      </div>
-      <div class="ver-pill">
-        <span class="ver-dot"></span>
-        <span id="ver-label">Latest Release v1.2.0</span>
-      </div>
-    </nav>
+  <header class="global-nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 17.5V6.5l10-2v11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="16.5" cy="15.5" r="2.5" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+        <span>Sonora</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a class="hide-sm" href="#setup">Setup</a>
+        <a class="hide-sm" href="#platforms">Platforms</a>
+        <a class="hide-sm" href="#features">Features</a>
+        <span class="nav-ver" id="ver-label">v1.2.0</span>
+      </nav>
+    </div>
+  </header>
 
-    <section class="hero" id="hero-card">
-      <div class="detected-badge" id="hero-badge">Detected: Checking device...</div>
-      <h1 id="hero-title">Get Sonora for Your Device</h1>
-      <p class="hero-desc" id="hero-desc">
-        Play your own MP3, FLAC, WAV, and M4A music 100% offline with synced lyrics, official cover art, and automatic 1-tap updates.
+  <main id="top">
+    <section class="hero">
+      <p class="hero-eyebrow" id="hero-eyebrow">Sonora</p>
+      <h1>Your music.<br />Purely offline.</h1>
+      <p class="hero-sub">
+        Play your own library with lossless audio, synced lyrics, and effortless updates. No subscriptions, ever.
       </p>
-      <div class="hero-actions" id="hero-actions"></div>
-      <div class="steps-box" id="hero-steps"></div>
+      <div class="hero-cta-row">
+        <a class="btn-pill" id="hero-download" href="#">Download Sonora</a>
+        <a class="link-chevron" href="#platforms">All platforms &rsaquo;</a>
+      </div>
+      <p class="hero-meta" id="hero-meta">Free &bull; Open Source</p>
     </section>
 
-    <h2 class="section-title">All Platforms</h2>
-    <div class="grid" id="platform-grid"></div>
+    <section class="section" id="setup">
+      <div class="setup-panel">
+        <div class="setup-head">
+          <h2 id="setup-title">Getting started</h2>
+          <span id="setup-subtitle">Ready in under a minute.</span>
+        </div>
+        <div class="setup-steps" id="setup-steps"></div>
+        <p class="setup-note" id="setup-note"></p>
+      </div>
+    </section>
 
-    <div class="features">
-      <div class="feat">
-        <strong>100% Free &amp; Offline</strong>
-        <span>No ads, no premium paywall, works with zero Wi-Fi or data.</span>
+    <section class="section" id="platforms">
+      <h2 class="section-heading">Built for every device you listen on.</h2>
+      <div class="platforms-grid" id="platform-grid"></div>
+    </section>
+
+    <section class="features-wrap" id="features">
+      <hr class="features-divider" />
+      <div class="features-grid">
+        <div class="feature-item">
+          <h4>Offline by design.</h4>
+          <p>Your songs stay stored right on your device. No Wi-Fi, no ads, no accounts.</p>
+        </div>
+        <div class="feature-item">
+          <h4>Synced lyrics.</h4>
+          <p>Follow along line by line in real time, or tap any lyric to jump straight there.</p>
+        </div>
+        <div class="feature-item">
+          <h4>Lossless audio.</h4>
+          <p>Full support for MP3, FLAC, WAV, M4A, AAC, OGG, and OPUS with a 5-band EQ.</p>
+        </div>
+        <div class="feature-item">
+          <h4>Updates itself.</h4>
+          <p>New features install in one click inside the app. No links to track down.</p>
+        </div>
       </div>
-      <div class="feat">
-        <strong>Synced Lyrics</strong>
-        <span>Follow along line-by-line or tap any lyric to jump right to it.</span>
-      </div>
-      <div class="feat">
-        <strong>Lossless Audio</strong>
-        <span>Supports MP3, FLAC, WAV, M4A, AAC, OGG &amp; OPUS + 5-band EQ.</span>
-      </div>
-      <div class="feat">
-        <strong>1-Tap Auto Updates</strong>
-        <span>Future updates install automatically inside the app with no new links.</span>
-      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Sonora</span>
+      <a href="https://github.com/jonathanbrazon643-hue/Sonora/releases/latest" target="_blank" rel="noopener">
+        View releases on GitHub &rsaquo;
+      </a>
     </div>
-
-    <footer>
-      Hosted cleanly via <a href="https://github.com/jonathanbrazon643-hue/Sonora/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
-      &bull; Zero personal files included
-    </footer>
-  </div>
+  </footer>
 
   <script>
     (function () {
       const REPO = "jonathanbrazon643-hue/Sonora";
       const DL_BASE = "https://github.com/" + REPO + "/releases/latest/download";
 
+      const ICONS = {
+        windows:
+          '<svg class="platform-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+            '<rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>' +
+            '<path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
+          '</svg>',
+        chromebook:
+          '<svg class="platform-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+            '<rect x="4" y="5" width="16" height="11" rx="1.8" stroke="currentColor" stroke-width="1.5"/>' +
+            '<path d="M2 18.5h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
+          '</svg>',
+        android:
+          '<svg class="platform-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+            '<rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.5"/>' +
+            '<path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
+          '</svg>'
+      };
+
       const PLATFORMS = {
         windows: {
           id: "windows",
-          name: "Windows PC",
-          badge: "Detected: Windows PC",
-          pill: "Single .exe • No Python Needed",
-          primaryLabel: "Download Sonora for Windows (.exe)",
+          eyebrow: "Sonora for Windows",
+          name: "Windows",
+          ctaLabel: "Download for Windows",
           primaryUrl: DL_BASE + "/Sonora.exe",
-          altLabel: "Download Portable .zip instead",
+          primaryLinkText: "Download Sonora.exe",
+          altText: "Portable .zip",
           altUrl: DL_BASE + "/Sonora-Windows.zip",
-          cardDesc: "One standalone app file. Just double-click Sonora.exe — no Python or ZIP extracting needed.",
+          meta: "Sonora.exe \u00B7 Windows 10 & 11 \u00B7 No Python required",
+          setupTitle: "Three simple steps on Windows",
+          setupSub: "No Python or terminal setup.",
+          cardDesc: "A single standalone app with automatic Desktop shortcuts and built-in updates.",
           steps: [
-            "Click <strong>Download Sonora for Windows (.exe)</strong> above.",
-            "Double-click <code>Sonora.exe</code> to open it. If Windows shows <em>Windows protected your PC</em>, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.",
-            "Sonora opens automatically and adds a shortcut to your Desktop."
+            { title: "Download", desc: "Save <code>Sonora.exe</code> to your Downloads folder." },
+            { title: "Open", desc: "Double-click <code>Sonora.exe</code> to launch Sonora right away." },
+            { title: "Listen", desc: "Drop in your music files. Future updates arrive inside Settings." }
           ],
-          note: "Updates in 1 click inside Sonora under Settings &rarr; Check for Updates."
+          note: "If Windows Defender shows a one-time notice, click More info, then Run anyway."
         },
         chromebook: {
           id: "chromebook",
-          name: "Chromebook / Linux",
-          badge: "Detected: Chromebook / Linux",
-          pill: "Double-Click .deb • Zero Terminal",
-          primaryLabel: "Download Sonora for Chromebook (.deb)",
+          eyebrow: "Sonora for Chromebook & Linux",
+          name: "Chromebook & Linux",
+          ctaLabel: "Download for Chromebook",
           primaryUrl: DL_BASE + "/Sonora.deb",
-          altLabel: "Download .tar.gz bundle instead",
+          primaryLinkText: "Download Sonora.deb",
+          altText: "Source .tar.gz archive",
           altUrl: DL_BASE + "/sonora-linux-clean.tar.gz",
-          cardDesc: "Clean .deb installer. Double-click inside your Files app and hit Install — no Terminal commands.",
+          meta: "Sonora.deb \u00B7 ChromeOS & Debian/Ubuntu \u00B7 No Terminal required",
+          setupTitle: "Three simple steps on Chromebook",
+          setupSub: "Installs directly from the Files app.",
+          cardDesc: "Native .deb installer that adds Sonora straight to your App Launcher.",
           steps: [
-            "Click <strong>Download Sonora for Chromebook (.deb)</strong> above.",
-            "Open your Chromebook <strong>Files</strong> app &rarr; Downloads and double-click <code>Sonora.deb</code>, then click <strong>Install</strong>.",
-            "Open <strong>Sonora</strong> right from your Chromebook App Launcher!"
+            { title: "Download", desc: "Save <code>Sonora.deb</code> to your Downloads folder." },
+            { title: "Install", desc: "Open the Files app, double-click <code>Sonora.deb</code>, and click Install." },
+            { title: "Listen", desc: "Launch Sonora from your Chromebook app menu." }
           ],
-          note: "Chromebook tip: If prompted, turn on <em>Linux development environment</em> once in Chromebook Settings &rarr; About ChromeOS &rarr; Developers."
+          note: "Chromebook note: Make sure Linux development environment is turned on once in ChromeOS Settings."
         },
         android: {
           id: "android",
-          name: "Android Phone",
-          badge: "Detected: Android Phone",
-          pill: "Direct .apk Install",
-          primaryLabel: "Download Sonora for Android (.apk)",
+          eyebrow: "Sonora for Android",
+          name: "Android",
+          ctaLabel: "Download for Android",
           primaryUrl: DL_BASE + "/Sonora.apk",
-          altLabel: "Sync songs from PC over Wi-Fi inside app",
-          altUrl: "https://github.com/" + REPO + "/releases/latest",
-          cardDesc: "Standalone Android app with Media3 playback, Samsung Now Bar / lock screen controls, and Wi-Fi sync.",
+          primaryLinkText: "Download Sonora.apk",
+          altText: "Sync with PC over Wi-Fi inside app",
+          altUrl: null,
+          meta: "Sonora.apk \u00B7 Android 8.0 or newer \u00B7 Media3 & Now Bar ready",
+          setupTitle: "Three simple steps on Android",
+          setupSub: "Direct install in seconds.",
+          cardDesc: "Full native player with lock screen controls, synced lyrics, and Wi-Fi library sync.",
           steps: [
-            "Tap <strong>Download Sonora for Android (.apk)</strong> above.",
-            "Open the downloaded <code>Sonora.apk</code> file and tap <strong>Install</strong> (allow <em>Install unknown apps</em> if Android asks once).",
-            "Open Sonora, load MP3s on your phone or sync over Wi-Fi, and enjoy!"
+            { title: "Download", desc: "Tap the button above to save <code>Sonora.apk</code>." },
+            { title: "Install", desc: "Open the downloaded file and tap Install when prompted." },
+            { title: "Listen", desc: "Add songs or sync over Wi-Fi from your computer." }
           ],
-          note: "Future updates install right inside Android under Updates &rarr; Check for Updates."
+          note: "Android asks once to allow installing apps from your browser before completing setup."
         }
       };
 
@@ -492,37 +657,42 @@
       const detected = detectPlatform();
       const active = PLATFORMS[detected];
 
-      document.getElementById("hero-badge").textContent = active.badge;
-      document.getElementById("hero-title").textContent = "Download Sonora for " + active.name;
-      document.getElementById("hero-actions").innerHTML =
-        '<a class="btn-primary" href="' + active.primaryUrl + '">' +
-          '<span>&#11015;</span><span>' + active.primaryLabel + '</span>' +
-        '</a>' +
-        (active.altUrl && active.altLabel.indexOf(".zip") !== -1 || active.altLabel.indexOf(".tar.gz") !== -1
-          ? '<a class="btn-secondary" href="' + active.altUrl + '">' + active.altLabel + '</a>'
-          : '');
+      document.getElementById("hero-eyebrow").textContent = active.eyebrow;
+      const cta = document.getElementById("hero-download");
+      cta.textContent = active.ctaLabel;
+      cta.href = active.primaryUrl;
+      document.getElementById("hero-meta").textContent = active.meta;
 
-      document.getElementById("hero-steps").innerHTML =
-        '<div class="steps-title">2-Second Setup Steps</div>' +
-        '<ol class="steps-list">' + active.steps.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ol>' +
-        '<div class="steps-note">' + active.note + '</div>';
+      document.getElementById("setup-title").textContent = active.setupTitle;
+      document.getElementById("setup-subtitle").textContent = active.setupSub;
+      document.getElementById("setup-steps").innerHTML = active.steps.map(function (st, idx) {
+        return (
+          '<div class="step-item">' +
+            '<span class="step-num">0' + (idx + 1) + '</span>' +
+            '<div class="step-title">' + st.title + '</div>' +
+            '<p class="step-desc">' + st.desc + '</p>' +
+          '</div>'
+        );
+      }).join("");
+      document.getElementById("setup-note").textContent = active.note;
 
-      const cardsOrder = ["windows", "chromebook", "android"];
-      document.getElementById("platform-grid").innerHTML = cardsOrder.map(function (key) {
+      const order = ["windows", "chromebook", "android"];
+      document.getElementById("platform-grid").innerHTML = order.map(function (key) {
         const p = PLATFORMS[key];
         const isCurrent = key === detected;
         return (
-          '<div class="card' + (isCurrent ? ' is-current' : '') + '">' +
-            '<div class="card-head">' +
-              '<h3>' + p.name + '</h3>' +
-              '<span class="pill">' + (isCurrent ? 'Your Device' : p.pill) + '</span>' +
+          '<div class="platform-card">' +
+            '<div class="platform-top">' +
+              ICONS[key] +
+              (isCurrent ? '<span class="current-tag">This device</span>' : '') +
             '</div>' +
+            '<h3>' + p.name + '</h3>' +
             '<p>' + p.cardDesc + '</p>' +
-            '<div class="card-actions">' +
-              '<a class="btn-card" href="' + p.primaryUrl + '">' + p.primaryLabel + '</a>' +
-              (p.altLabel.indexOf(".zip") !== -1 || p.altLabel.indexOf(".tar.gz") !== -1
-                ? '<a class="alt-link" href="' + p.altUrl + '">' + p.altLabel + '</a>'
-                : '<span class="alt-link">' + p.altLabel + '</span>') +
+            '<div class="platform-actions">' +
+              '<a class="card-link-primary" href="' + p.primaryUrl + '">' + p.primaryLinkText + ' &rsaquo;</a>' +
+              (p.altUrl
+                ? '<a class="card-link-alt" href="' + p.altUrl + '">' + p.altText + '</a>'
+                : '<span class="card-link-alt">' + p.altText + '</span>') +
             '</div>' +
           '</div>'
         );
@@ -531,8 +701,9 @@
       fetch("https://api.github.com/repos/" + REPO + "/releases/latest", { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (rel) {
-          if (!rel || !rel.tag_name) return;
-          document.getElementById("ver-label").textContent = "Latest Release " + rel.tag_name;
+          if (rel && rel.tag_name) {
+            document.getElementById("ver-label").textContent = rel.tag_name;
+          }
         })
         .catch(function () {});
     })();
